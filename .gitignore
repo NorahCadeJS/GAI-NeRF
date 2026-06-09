@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+data/
+logs/
+*.tar
+*.tar.gz
+*.pth
+*.mat
+*.npy
+*.png
+*.pdf
+.DS_Store

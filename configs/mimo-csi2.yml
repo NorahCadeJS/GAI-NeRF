@@ -1,0 +1,42 @@
+
+### Path settings
+path:
+  expname: mimo-csi-exppga_wop
+  datadir: data/MIMO/Raw-CSI-Data
+  logdir: logs/MIMO/
+
+
+### rendering settings
+render:
+  mode: 'csi'
+  near: 0
+  far: 5
+  n_samples: 32
+  scale_worldsize: 1
+
+
+### training settings
+train:
+  lr: 3e-4          # keep consistent with DDP parameters
+  weight_decay: 1e-4 # increase regularization
+  T_max: 80000       # match the total number of iterations
+  eta_min: 1e-5      # raise the minimum learning rate
+  batch_size: 16
+  total_iterations: 60000
+  load_ckpt: False
+
+  save_freq: 100
+  val_freq: 2500
+  report_freq: 100
+
+
+### network settings
+networks:
+  D: 8               # increase network depth
+  W: 320            # greatly increase network width
+  skips: [4]   # add skip connections
+  multires: {'pts': 10, 'view': 10, 'tx': 1}  # increase positional encoding dimensions
+  input_dims: {'pts': 3, 'view': 3, 'tx': 52} # real 26, imag 26 for uplink
+  is_embeded: {'pts': True, 'view': True, 'tx': False}
+  attn_output_dims: 52
+  sig_output_dims: 52
